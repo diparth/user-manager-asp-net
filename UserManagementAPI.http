@@ -1,0 +1,282 @@
+@BASE_ADDRESS = http://localhost:5237
+@authToken = my-secret-token-12345
+
+### ============================================
+### USER ENDPOINTS - Valid Requests
+### ============================================
+
+### GET all users (Valid)
+GET {{BASE_ADDRESS}}/api/users
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### GET user by ID (Valid - ID 1)
+GET {{BASE_ADDRESS}}/api/users/1
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### POST create new user (Valid)
+POST {{BASE_ADDRESS}}/api/users
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com"
+}
+
+###
+
+### POST create another user (Valid)
+POST {{BASE_ADDRESS}}/api/users
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "email": "jane.smith@example.com"
+}
+
+###
+
+### PUT update user (Valid - Update ID 1)
+PUT {{BASE_ADDRESS}}/api/users/1
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "firstName": "John",
+  "lastName": "Updated",
+  "email": "john.updated@example.com"
+}
+
+###
+
+### DELETE user (Valid - Delete ID 1)
+DELETE {{BASE_ADDRESS}}/api/users/1
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### ============================================
+### USER ENDPOINTS - Invalid Requests
+### ============================================
+
+### GET user by ID (Invalid - Non-existent ID)
+GET {{BASE_ADDRESS}}/api/users/999
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### POST create user (Invalid - Missing required fields)
+POST {{BASE_ADDRESS}}/api/users
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "firstName": "John"
+}
+
+###
+
+### POST create user (Invalid - Empty fields)
+POST {{BASE_ADDRESS}}/api/users
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "",
+  "email": ""
+}
+
+###
+
+### POST create user (Invalid - FirstName too short)
+POST {{BASE_ADDRESS}}/api/users
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "firstName": "A",
+  "lastName": "Doe",
+  "email": "a.doe@example.com"
+}
+
+###
+
+### POST create user (Invalid - FirstName too long)
+POST {{BASE_ADDRESS}}/api/users
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "firstName": "ThisIsAnExtremelyLongFirstNameThatExceedsFiftyCharactersLimit",
+  "lastName": "Doe",
+  "email": "long.name@example.com"
+}
+
+###
+
+### POST create user (Invalid - Invalid email format)
+POST {{BASE_ADDRESS}}/api/users
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "invalid-email"
+}
+
+###
+
+### POST create user (Invalid - Duplicate email)
+POST {{BASE_ADDRESS}}/api/users
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "firstName": "Another",
+  "lastName": "Person",
+  "email": "john.doe@example.com"
+}
+
+###
+
+### PUT update user (Invalid - ID mismatch)
+PUT {{BASE_ADDRESS}}/api/users/1
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 2,
+  "firstName": "John",
+  "lastName": "Mismatch",
+  "email": "john.mismatch@example.com"
+}
+
+###
+
+### PUT update user (Invalid - Non-existent user)
+PUT {{BASE_ADDRESS}}/api/users/999
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 999,
+  "firstName": "Ghost",
+  "lastName": "User",
+  "email": "ghost@example.com"
+}
+
+###
+
+### PUT update user (Invalid - Invalid email)
+PUT {{BASE_ADDRESS}}/api/users/1
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "not-an-email"
+}
+
+###
+
+### DELETE user (Invalid - Non-existent ID)
+DELETE {{BASE_ADDRESS}}/api/users/999
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### ============================================
+### AUTHENTICATION FAILURES - 401 Errors
+### ============================================
+
+### GET users (No token)
+GET {{BASE_ADDRESS}}/api/users
+Accept: application/json
+
+###
+
+### POST create user (No token)
+POST {{BASE_ADDRESS}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com"
+}
+
+###
+
+### GET users (Invalid token - too short)
+GET {{BASE_ADDRESS}}/api/users
+Authorization: Bearer short
+Accept: application/json
+
+###
+
+### GET users (Invalid token format)
+GET {{BASE_ADDRESS}}/api/users
+Authorization: InvalidFormat
+Accept: application/json
+
+###
+
+### ============================================
+### STATS ENDPOINTS - Valid Requests
+### ============================================
+
+### GET all stats (Valid)
+GET {{BASE_ADDRESS}}/api/stats
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### GET specific endpoint count (Valid - GET /api/users)
+GET {{BASE_ADDRESS}}/api/stats/endpoint?path=/api/users&method=GET
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### GET specific endpoint count (Valid - POST /api/users)
+GET {{BASE_ADDRESS}}/api/stats/endpoint?path=/api/users&method=POST
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### POST reset stats (Valid)
+POST {{BASE_ADDRESS}}/api/stats/reset
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
+
+### ============================================
+### STATS ENDPOINTS - Invalid Requests
+### ============================================
+
+### GET specific endpoint count (Invalid - Missing path parameter)
+GET {{BASE_ADDRESS}}/api/stats/endpoint?method=GET
+Authorization: Bearer {{authToken}}
+Accept: application/json
+
+###
